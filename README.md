@@ -1,73 +1,38 @@
-# React + TypeScript + Vite
+# Project Overview
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## What is BrandCollab?
 
-Currently, two official plugins are available:
+Your all-in-one dashboard to organize your brand collaborations!
+Stop using messy spreadsheets and notes. 
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Why You'll Love It!
+1. For Influencers managing multiple brand campaigns
+2. For Creators who love seeing their data and earnings
+3. For Professionals tired of missing deadlines
+4. For Freelancers tracking income across platforms
 
-## React Compiler
+## Core Value Proposition
+Why should someone use this website over existing solutions?
+This is not like excel, and notion (platform used by content creators,) you won't need to worry about learning to create a visual report. BrandCollab will let you add your campaigns at your own pace, and will display a nice report to make your content creation easier and more organized!
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+![BrandCollab Dashboard](/ERD/ERDBrandCollab.png "Project ERD")
 
-## Expanding the ESLint configuration
+## Project Development Timeline
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Date | What | Hours
+11-15-2025 | ERD creation/ update | 2 hours
+12-07-2025 | Supabase Configuration | 2 hours
+12-07-2025 | React Configuration and downloads| 3 hours
+12-07-2025 | Login Page and DashboardPage | 3 hours
+12-08-2025 | DashboardPage and old implementations| 3 hours
+12-08-2025 | Creation of components and updates| 9 hours
+12-08-2025 | More components for the dashboard | 3 hours
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+
+

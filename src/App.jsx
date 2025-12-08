@@ -1,40 +1,46 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+// src/App.jsx - REEMPLAZA TODO con este código
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
+import { useState, useEffect } from 'react'
+import { supabase } from './lib/supabase'
+import LoginPage from './pages/LoginPage'
+import DashboardPage from './pages/DashboardPage'
 
 function App() {
-  return (
-    <div className="min-h-screen bg-gradient-to-r from-blue-50 to-indigo-100 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full">
-        <div className="text-center mb-6">
-          <div className="text-4xl mb-2">🎯</div>
-          <h1 className="text-2xl font-bold text-gray-800">¡Tailwind funciona!</h1>
-          <p className="text-gray-600 mt-2">Todos los estilos cargados correctamente</p>
+  const [user, setUser] = useState(null)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setUser(session?.user || null)
+      setLoading(false)
+    })
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user || null)
+    })
+
+    return () => subscription.unsubscribe()
+  }, [])
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600">Loading application...</p>
         </div>
-        
-        <div className="space-y-3">
-          <div className="flex items-center p-3 bg-green-50 rounded-lg">
-            <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
-            <span className="text-green-700">React + Vite configurado</span>
-          </div>
-          
-          <div className="flex items-center p-3 bg-blue-50 rounded-lg">
-            <div className="w-2 h-2 bg-blue-500 rounded-full mr-3"></div>
-            <span className="text-blue-700">Tailwind CSS listo</span>
-          </div>
-          
-          <div className="flex items-center p-3 bg-purple-50 rounded-lg">
-            <div className="w-2 h-2 bg-purple-500 rounded-full mr-3"></div>
-            <span className="text-purple-700">Próximo: Supabase</span>
-          </div>
-        </div>
-        
-        <button className="w-full mt-6 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-medium py-3 px-4 rounded-lg hover:opacity-90 transition">
-          Continuar configuración
-        </button>
       </div>
-    </div>
+    )
+  }
+
+  return (
+    <Router>
+      <Routes>
+        <Route path="/login" element={!user ? <LoginPage /> : <Navigate to="/dashboard" />} />
+        <Route path="/dashboard" element={user ? <DashboardPage /> : <Navigate to="/login" />} />
+        <Route path="/" element={<Navigate to={user ? "/dashboard" : "/login"} />} />
+      </Routes>
+    </Router>
   )
 }
 
