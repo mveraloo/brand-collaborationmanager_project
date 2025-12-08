@@ -20,6 +20,7 @@ This is not like excel, and notion (platform used by content creators,) you won'
 ## Project Development Timeline
 
 Date | What | Hours
+|------|------|-------|
 11-15-2025 | ERD creation/ update | 2 hours
 12-07-2025 | Supabase Configuration | 2 hours
 12-07-2025 | React Configuration and downloads| 3 hours
