@@ -90,7 +90,6 @@ export default function DashboardPage() {
 
   const handleViewAllCampaigns = () => {
     console.log('View all campaigns')
-    // Could navigate to campaigns page
   }
 
   const handleStatusChange = async (campaignId, newStatus) => {
@@ -124,7 +123,7 @@ export default function DashboardPage() {
         .eq('id', campaignId)
         .eq('user_id', user.id)
 
-      if (error) throw error
+      if (error) throw errorz
 
       await loadCampaigns(user.id)
       
@@ -140,7 +139,6 @@ export default function DashboardPage() {
     if (!user) return;
     
     try {
-      // Load product receipts for approved campaigns
       const { data: approvedCampaigns } = await supabase
         .from('campaigns')
         .select('id')
@@ -204,17 +202,23 @@ export default function DashboardPage() {
         {/* Quick Stats */}
         <QuickStats stats={stats} />
         
-        {/* Campaign Calendar*/}
-        <CampaignCalendar
-          campaigns={campaigns}
-          onCampaignClick={(campaignId) => {
-            setSelectedCampaignForView(campaignId);
-          }}
-        />
-        <ProductTrackingBox
-          campaigns={campaigns}
-          onUpdate={loadProductStatus}
-        />
+        {/* Campaign Calendar with margin bottom */}
+        <div className="mb-8">
+          <CampaignCalendar
+            campaigns={campaigns}
+            onCampaignClick={(campaignId) => {
+              setSelectedCampaignForView(campaignId);
+            }}
+          />
+        </div>
+
+        {/* Product Tracking Box with margin bottom */}
+        <div className="mb-8">
+          <ProductTrackingBox
+            campaigns={campaigns}
+            onUpdate={loadProductStatus}
+          />
+        </div>
 
         {/* Recent Campaigns Component */}
         <RecentCampaigns

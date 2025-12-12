@@ -5,10 +5,13 @@ export default function CalendarView({ campaigns, onCampaignClick }) {
   const [currentMonth, setCurrentMonth] = useState(new Date())
   const [selectedDate, setSelectedDate] = useState(null)
   
-  // Get campaigns for each day
+  // Filter campaigns to show ONLY approved ones
+  const approvedCampaigns = campaigns.filter(campaign => campaign.status === 'approved')
+  
+  // Get campaigns for each day (only approved ones)
   const getCampaignsForDate = (date) => {
     const dateStr = date.toISOString().split('T')[0]
-    return campaigns.filter(campaign => campaign.deadline_date === dateStr)
+    return approvedCampaigns.filter(campaign => campaign.deadline_date === dateStr)
   }
 
   // Get days in month
@@ -75,13 +78,13 @@ export default function CalendarView({ campaigns, onCampaignClick }) {
               {day}
             </span>
             {dayCampaigns.length > 0 && (
-              <span className="text-xs font-semibold bg-red-100 text-red-800 px-1.5 py-0.5 rounded-full">
+              <span className="text-xs font-semibold bg-green-100 text-green-800 px-1.5 py-0.5 rounded-full">
                 {dayCampaigns.length}
               </span>
             )}
           </div>
           
-          {/* Show campaign names */}
+          {/* Show campaign names - ONLY APPROVED */}
           <div className="mt-1 space-y-0.5 max-h-16 overflow-y-auto">
             {dayCampaigns.slice(0, 3).map(campaign => (
               <div 
@@ -89,9 +92,6 @@ export default function CalendarView({ campaigns, onCampaignClick }) {
                 className={`text-[10px] p-1 rounded truncate cursor-pointer hover:opacity-90 transition ${
                   campaign.status === 'completed' ? 'bg-green-100 text-green-800 border border-green-200' :
                   campaign.status === 'approved' ? 'bg-blue-100 text-blue-800 border border-blue-200' :
-                  campaign.status === 'pending' ? 'bg-yellow-100 text-yellow-800 border border-yellow-200' :
-                  campaign.status === 'declined' ? 'bg-red-100 text-red-800 border border-red-200' :
-                  campaign.status === 'cancelled' ? 'bg-gray-100 text-gray-800 border border-gray-200' :
                   'bg-gray-100 text-gray-800 border border-gray-200'
                 }`}
                 onClick={(e) => {
@@ -116,22 +116,19 @@ export default function CalendarView({ campaigns, onCampaignClick }) {
     return days
   }
 
-  // Get selected date campaigns
+  // Get selected date campaigns (only approved)
   const selectedDateCampaigns = selectedDate ? getCampaignsForDate(selectedDate) : []
 
   const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 
                      'July', 'August', 'September', 'October', 'November', 'December']
+  
+  // Count total approved campaigns with deadlines
+  const approvedWithDeadlines = approvedCampaigns.filter(c => c.deadline_date).length
 
   return (
     <div className="bg-white rounded-xl p-4 border border-gray-200">
       {/* Calendar Header */}
       <div className="flex justify-between items-center mb-4">
-        <div>
-          <h3 className="text-lg font-semibold text-gray-800">
-            {monthNames[currentMonth.getMonth()]} {currentMonth.getFullYear()}
-          </h3>
-          <p className="text-sm text-gray-600">Campaign deadlines calendar</p>
-        </div>
         <div className="flex items-center gap-2">
           <button
             onClick={prevMonth}
@@ -142,7 +139,7 @@ export default function CalendarView({ campaigns, onCampaignClick }) {
           </button>
           <button
             onClick={today}
-            className="px-3 py-1.5 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+            className="px-3 py-1.5 text-sm bg-green-600 text-white rounded-lg hover:bg-green-700 transition"
           >
             Today
           </button>
@@ -154,6 +151,13 @@ export default function CalendarView({ campaigns, onCampaignClick }) {
             →
           </button>
         </div>
+      </div>
+
+      {/* Month and year display */}
+      <div className="mb-4 text-center">
+        <h4 className="text-xl font-bold text-gray-800">
+          {monthNames[currentMonth.getMonth()]} {currentMonth.getFullYear()}
+        </h4>
       </div>
 
       {/* Days of week */}
@@ -170,11 +174,12 @@ export default function CalendarView({ campaigns, onCampaignClick }) {
         {renderCalendar()}
       </div>
 
-      {/* Selected date details */}
+      {/* Selected date details - ONLY APPROVED */}
       {selectedDate && selectedDateCampaigns.length > 0 && (
-        <div className="mt-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
-          <h4 className="font-medium text-gray-800 mb-2">
-            {selectedDateCampaigns.length} campaign{selectedDateCampaigns.length !== 1 ? 's' : ''} due on {selectedDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
+        <div className="mt-4 p-4 bg-green-50 rounded-lg border border-green-200">
+          <h4 className="font-medium text-gray-800 mb-2 flex items-center gap-2">
+            <span className="text-green-600">✅</span>
+            {selectedDateCampaigns.length} approved campaign{selectedDateCampaigns.length !== 1 ? 's' : ''} due on {selectedDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
           </h4>
           <div className="space-y-2">
             {selectedDateCampaigns.map(campaign => (
@@ -187,8 +192,6 @@ export default function CalendarView({ campaigns, onCampaignClick }) {
                   <div className={`w-2 h-2 rounded-full ${
                     campaign.status === 'completed' ? 'bg-green-500' :
                     campaign.status === 'approved' ? 'bg-blue-500' :
-                    campaign.status === 'pending' ? 'bg-yellow-500' :
-                    campaign.status === 'declined' ? 'bg-red-500' :
                     'bg-gray-400'
                   }`}></div>
                   <span className="text-sm font-medium">{campaign.name || 'Unnamed Campaign'}</span>
@@ -196,8 +199,6 @@ export default function CalendarView({ campaigns, onCampaignClick }) {
                 <span className={`text-xs px-2 py-0.5 rounded-full ${
                   campaign.status === 'completed' ? 'bg-green-100 text-green-800' :
                   campaign.status === 'approved' ? 'bg-blue-100 text-blue-800' :
-                  campaign.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
-                  campaign.status === 'declined' ? 'bg-red-100 text-red-800' :
                   'bg-gray-100 text-gray-800'
                 }`}>
                   {campaign.status}
@@ -206,8 +207,25 @@ export default function CalendarView({ campaigns, onCampaignClick }) {
             ))}
           </div>
         </div>
-        
       )}
+
+      {/* Legend */}
+      <div className="mt-4 pt-3 border-t border-gray-200">
+        <div className="flex items-center justify-center gap-4 text-xs">
+          <div className="flex items-center gap-1">
+            <div className="w-3 h-3 rounded-full bg-blue-500"></div>
+            <span className="text-gray-600">Approved</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <div className="w-3 h-3 rounded-full bg-green-500"></div>
+            <span className="text-gray-600">Completed</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <div className="text-[10px] text-gray-500">✅</div>
+            <span className="text-gray-500">Showing approved only</span>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }
